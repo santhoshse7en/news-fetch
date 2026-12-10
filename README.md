@@ -2,13 +2,20 @@
 [![Downloads](https://pepy.tech/badge/news-fetch/month)](https://pepy.tech/project/news-fetch)
 [![Python versions](https://img.shields.io/pypi/pyversions/news-fetch.svg?style=flat-square)](https://pypi.org/project/news-fetch)
 [![License](https://img.shields.io/pypi/l/news-fetch.svg?style=flat-square)](https://pypi.org/project/news-fetch/)
+[![GitHub stars](https://img.shields.io/github/stars/santhoshse7en/news-fetch?style=flat-square)](https://github.com/santhoshse7en/news-fetch/stargazers)
 [![Tests](https://img.shields.io/github/actions/workflow/status/santhoshse7en/news-fetch/tests.yml?branch=master&style=flat-square&label=tests)](https://github.com/santhoshse7en/news-fetch/actions/workflows/tests.yml)
 
 # news-fetch
 
-**Python news scraper & article extractor** — extract title, text, Markdown, authors, date, image, and publisher from any news URL. No API key. Confidence scores included.
+**Turn any news URL into clean, structured data, and know how much to trust it.**
 
-> **Fetch news. Know why it worked.**
+news-fetch pulls the title, body text, Markdown, authors, publish date, lead image and publisher out of a
+news article. Every field comes with a **confidence score** and the **source it came from**, so your
+pipeline can tell a solid extraction from a guess. No API key, no account, four small dependencies.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/santhoshse7en/news-fetch/master/assets/demo.png" width="760" alt="news-fetch CLI output for an article: title, publisher, date, authors and text, followed by per-field confidence scores and the source each field was extracted from" />
+</p>
 
 ```bash
 pip install news-fetch
@@ -19,42 +26,51 @@ from newsfetch import fetch
 
 article = fetch("https://www.thehindu.com/...")
 print(article.title)
-print(article.text)
 print(article.markdown)             # body with headings, lists, links, images
-print(article.authors)
-print(article.published_at)
-print(article.image)
+print(article.authors, article.published_at, article.image)
 print(article.confidence.overall)   # 0.0–1.0
 print(article.content_source)       # e.g. json-ld.articleBody
 ```
 
 ```bash
-news-fetch https://example.com/article
 news-fetch https://example.com/article --json
-news-fetch https://example.com/article --markdown
 news-fetch batch urls.txt -o articles.jsonl
 ```
 
+**Good for:** feeding articles into RAG and LLM pipelines, media monitoring, news datasets and research
+crawls.
+
 ---
 
-## Why news-fetch?
+## Coming from newspaper3k?
 
-A **lightweight alternative** to newspaper3k / newspaper4k / trafilatura wrappers — with its **own extraction engine**, **confidence scores**, and **bulk + proxy** support.
+newspaper3k hasn't had a release since 2018. news-fetch covers the same job with its own extraction
+engine, and switching is a few lines:
 
-| Feature | news-fetch |
-| --- | :---: |
-| News article extraction (title, body, authors, date, image) | ✅ |
-| Markdown body output for RAG / LLM pipelines (+ optional cleaned HTML) | ✅ |
-| Confidence scores + extraction provenance | ✅ |
-| Bulk scraping (`fetch_many` / `fetch_results` / CLI JSONL) with per-URL errors | ✅ |
-| Proxy + proxy rotation for thousands of URLs | ✅ |
-| RSS / sitemap article discovery | ✅ |
-| Async (`pip install news-fetch[async]`) | ✅ |
-| Optional browser render (`pip install news-fetch[browser]`) | ✅ |
-| Disk cache + RFC 9309 robots.txt | ✅ |
-| Response size limits, hardened XML parsing | ✅ |
-| No API key / no account | ✅ |
-| Small deps (`lxml`, `requests`, `python-dateutil`, `cssselect`) | ✅ |
+```python
+# newspaper3k
+from newspaper import Article
+a = Article(url)
+a.download()
+a.parse()
+a.title, a.text, a.authors, a.publish_date, a.top_image
+
+# news-fetch
+from newsfetch import fetch
+a = fetch(url)
+a.title, a.text, a.authors, a.published_at, a.image
+```
+
+On top of that you get:
+
+- **Markdown output** that keeps headings, lists, links, images, tables and code
+- **Confidence scores and provenance** for every field, plus a `strict=True` mode that rejects weak extractions
+- **Bulk scraping** with per-URL errors (`fetch_results`, or JSONL from the CLI)
+- **Proxies and proxy rotation** for large crawls
+- **RSS and sitemap discovery** to find articles on a site
+- **Async** (`news-fetch[async]`) and an optional **Playwright fallback** (`news-fetch[browser]`)
+- **Disk cache, RFC 9309 robots.txt**, response size limits and hardened XML parsing
+- **Small dependencies**: `lxml`, `requests`, `python-dateutil`, `cssselect`
 
 ---
 
@@ -433,3 +449,5 @@ For bugs and feature requests, please use [GitHub Issues](https://github.com/san
 - **Contributing:** [CONTRIBUTING.md](https://github.com/santhoshse7en/news-fetch/blob/master/CONTRIBUTING.md) · **Security:** [SECURITY.md](https://github.com/santhoshse7en/news-fetch/blob/master/SECURITY.md)
 
 MIT License · Built for developers who need reliable Python news scraping without an API.
+
+If news-fetch saves you time, a ⭐ on GitHub helps other people find it.
