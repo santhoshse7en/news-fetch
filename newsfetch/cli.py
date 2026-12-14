@@ -47,7 +47,7 @@ def _normalize_argv(argv: list[str]) -> list[str]:
     """Allow `news-fetch URL` by mapping to the get subcommand."""
     if not argv:
         return argv
-    commands = {"get", "batch", "discover", "skill", "-h", "--help", "--version"}
+    commands = {"get", "batch", "discover", "skill", "mcp", "-h", "--help", "--version"}
     if argv[0] in commands or argv[0].startswith("-"):
         # Flags-only / known command — if starts with flags and no command, use get
         if argv[0].startswith("-") and argv[0] not in {"-h", "--help", "--version"}:
@@ -100,7 +100,19 @@ def main(argv: list[str] | None = None) -> int:
         help="Install into SKILLS_DIR/news-fetch/ (default: ~/.claude/skills)",
     )
 
+    sub.add_parser("mcp", help='Run the MCP server over stdio (needs: pip install "news-fetch[mcp]")')
+
     args = parser.parse_args(argv)
+
+    if args.command == "mcp":
+        from newsfetch.mcp_server import main as serve_mcp
+
+        try:
+            serve_mcp()
+        except ImportError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        return 0
 
     if args.command == "skill":
         if args.install is None:

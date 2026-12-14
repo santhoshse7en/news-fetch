@@ -20,6 +20,8 @@ URL into a structured article. Every field carries a confidence score and the st
 | Many URLs (one per line in a file) | `news-fetch batch urls.txt -o out.jsonl` |
 
 If the `news-fetch` command is missing, use `python -m newsfetch.cli …` or install the package first.
+If the news-fetch MCP tools (`fetch_article`, `fetch_articles`, `discover_articles`,
+`extract_article_from_html`) are available, prefer them over the shell; the workflow below is the same.
 
 ## Workflow
 
