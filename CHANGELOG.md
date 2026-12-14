@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-14
+
+### Added
+- MCP server: `news-fetch mcp` serves news-fetch to MCP clients (Claude Desktop/Code, Cursor, …) over
+  stdio. Four read-only tools: `fetch_article`, `fetch_articles` (up to 50 URLs, per-URL errors),
+  `discover_articles` and `extract_article_from_html`. Responses carry confidence scores and the body
+  as Markdown, without debug fields. Install with the new optional extra: `pip install "news-fetch[mcp]"`,
+  or `claude mcp add news-fetch -- uvx --from "news-fetch[mcp]" news-fetch mcp`.
+  Supports MCP SDK 2.x and 1.x.
+- Agent skill: `SKILL.md` ships in the package and teaches AI agents when and how to use news-fetch.
+  `news-fetch skill` prints it; `news-fetch skill --install [DIR]` writes it to
+  `~/.claude/skills/news-fetch/` (or `DIR`).
+
 ## [1.1.0] - 2026-11-15
 
 ### Upgrade notes
