@@ -86,7 +86,7 @@ Documentation = "https://santhoshse7en.github.io/newsfetch_doc/"
 include = ["newsfetch*"]
 
 [tool.setuptools.package-data]
-newsfetch = ["example/*.json", "py.typed"]
+newsfetch = ["example/*.json", "py.typed", "skill/SKILL.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

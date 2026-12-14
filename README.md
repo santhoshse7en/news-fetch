@@ -247,6 +247,17 @@ news-fetch discover https://www.theguardian.com --limit 10 --json
 `{"url": ..., "error": {"type", "message", "status"}}`, a `N ok, M failed` summary goes to stderr,
 and the exit code is 1 only when no URL succeeded.
 
+### Agent skill (Claude Code and other AI agents)
+
+news-fetch ships an [agent skill](newsfetch/skill/SKILL.md) that teaches AI agents when and how to
+use it (which command to pick, how to read confidence scores, how to handle failures).
+
+```bash
+news-fetch skill --install            # writes ~/.claude/skills/news-fetch/SKILL.md
+news-fetch skill --install .claude/skills   # project-level instead
+news-fetch skill                      # print SKILL.md to stdout
+```
+
 ### Cache / robots / browser / size limits
 
 ```python
