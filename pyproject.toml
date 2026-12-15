@@ -61,6 +61,7 @@ dependencies = [
 [project.optional-dependencies]
 async = ["httpx>=0.27"]
 browser = ["playwright>=1.40"]
+mcp = ["mcp>=1.9"]
 
 # PEP 735 dependency groups: development-only, never published as an install extra.
 # `uv sync` installs the "dev" group by default.
@@ -86,7 +87,7 @@ Documentation = "https://santhoshse7en.github.io/newsfetch_doc/"
 include = ["newsfetch*"]
 
 [tool.setuptools.package-data]
-newsfetch = ["example/*.json", "py.typed"]
+newsfetch = ["example/*.json", "py.typed", "skill/SKILL.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from importlib.resources import files
 from pathlib import Path
 
 from newsfetch import __version__, discover, extract, fetch
@@ -30,11 +31,23 @@ def _load_urls(path: Path) -> list[str]:
     return [line.strip() for line in lines if line.strip() and not line.strip().startswith("#")]
 
 
+def _skill_text() -> str:
+    return (files("newsfetch") / "skill" / "SKILL.md").read_text(encoding="utf-8")
+
+
+def _install_skill(skills_dir: Path) -> Path:
+    """Write SKILL.md to <skills_dir>/news-fetch/; idempotent (overwrites with the packaged copy)."""
+    target = skills_dir.expanduser() / "news-fetch" / "SKILL.md"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(_skill_text(), encoding="utf-8")
+    return target
+
+
 def _normalize_argv(argv: list[str]) -> list[str]:
     """Allow `news-fetch URL` by mapping to the get subcommand."""
     if not argv:
         return argv
-    commands = {"get", "batch", "discover", "-h", "--help", "--version"}
+    commands = {"get", "batch", "discover", "skill", "mcp", "-h", "--help", "--version"}
     if argv[0] in commands or argv[0].startswith("-"):
         # Flags-only / known command — if starts with flags and no command, use get
         if argv[0].startswith("-") and argv[0] not in {"-h", "--help", "--version"}:
@@ -77,7 +90,36 @@ def main(argv: list[str] | None = None) -> int:
     disc.add_argument("--limit", type=int, default=20)
     disc.add_argument("--json", action="store_true")
 
+    skill = sub.add_parser("skill", help="Print or install the agent skill (SKILL.md) for AI agents")
+    skill.add_argument(
+        "--install",
+        nargs="?",
+        const=Path("~/.claude/skills"),
+        type=Path,
+        metavar="SKILLS_DIR",
+        help="Install into SKILLS_DIR/news-fetch/ (default: ~/.claude/skills)",
+    )
+
+    sub.add_parser("mcp", help='Run the MCP server over stdio (needs: pip install "news-fetch[mcp]")')
+
     args = parser.parse_args(argv)
+
+    if args.command == "mcp":
+        from newsfetch.mcp_server import main as serve_mcp
+
+        try:
+            serve_mcp()
+        except ImportError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        return 0
+
+    if args.command == "skill":
+        if args.install is None:
+            print(_skill_text(), end="")
+        else:
+            print(f"Installed {_install_skill(args.install)}")
+        return 0
 
     if args.command == "batch":
         urls = _load_urls(args.urls_file)

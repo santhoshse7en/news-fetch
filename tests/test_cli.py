@@ -68,3 +68,18 @@ def test_iter_fetch_stops_on_early_exit(monkeypatch):
     next(gen)
     gen.close()
     assert len(calls) < 50
+
+
+def test_cli_skill_print(capsys):
+    assert main(["skill"]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("---\nname: news-fetch\n")
+    assert "description:" in out
+
+
+def test_cli_skill_install_idempotent(tmp_path, capsys):
+    for _ in range(2):
+        assert main(["skill", "--install", str(tmp_path)]) == 0
+    target = tmp_path / "news-fetch" / "SKILL.md"
+    assert target.read_text(encoding="utf-8").startswith("---\nname: news-fetch\n")
+    assert str(target) in capsys.readouterr().out

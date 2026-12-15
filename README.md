@@ -247,6 +247,40 @@ news-fetch discover https://www.theguardian.com --limit 10 --json
 `{"url": ..., "error": {"type", "message", "status"}}`, a `N ok, M failed` summary goes to stderr,
 and the exit code is 1 only when no URL succeeded.
 
+### Agent skill (Claude Code and other AI agents)
+
+news-fetch ships an [agent skill](newsfetch/skill/SKILL.md) that teaches AI agents when and how to
+use it (which command to pick, how to read confidence scores, how to handle failures).
+
+```bash
+news-fetch skill --install            # writes ~/.claude/skills/news-fetch/SKILL.md
+news-fetch skill --install .claude/skills   # project-level instead
+news-fetch skill                      # print SKILL.md to stdout
+```
+
+### MCP server (Claude, Cursor and other MCP clients)
+
+`news-fetch mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio
+with four read-only tools: `fetch_article`, `fetch_articles` (up to 50 URLs, per-URL errors),
+`discover_articles` and `extract_article_from_html`. Results include confidence scores, and the
+article body comes back as Markdown.
+
+```bash
+claude mcp add news-fetch -- uvx --from "news-fetch[mcp]" news-fetch mcp   # Claude Code
+```
+
+For Claude Desktop, Cursor or any client that takes a JSON config:
+
+```json
+{
+  "mcpServers": {
+    "news-fetch": { "command": "uvx", "args": ["--from", "news-fetch[mcp]", "news-fetch", "mcp"] }
+  }
+}
+```
+
+Without uv: `pip install "news-fetch[mcp]"`, then use `"command": "news-fetch", "args": ["mcp"]`.
+
 ### Cache / robots / browser / size limits
 
 ```python
