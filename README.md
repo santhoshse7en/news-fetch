@@ -242,6 +242,8 @@ news-fetch skill                      # print SKILL.md to stdout
 
 ### MCP server (Claude, Cursor and other MCP clients)
 
+<!-- mcp-name: io.github.santhoshse7en/news-fetch -->
+
 `news-fetch mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio
 with four read-only tools: `fetch_article`, `fetch_articles` (up to 50 URLs, per-URL errors),
 `discover_articles` and `extract_article_from_html`. Results include confidence scores, and the

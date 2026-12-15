@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.santhoshse7en/news-fetch",
+  "title": "news-fetch",
+  "description": "Fetch news articles as Markdown with confidence scores; discover articles via RSS and sitemaps.",
+  "version": "1.2.0",
+  "repository": {
+    "url": "https://github.com/santhoshse7en/news-fetch",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "news-fetch",
+      "version": "1.2.0",
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--from",
+          "value": "news-fetch[mcp]"
+        }
+      ],
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
