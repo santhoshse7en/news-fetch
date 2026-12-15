@@ -23,7 +23,7 @@ from newsfetch.errors import (
 from newsfetch.models import Article, Confidence, Evidence, ExtractionReport, FetchResult, FieldExtraction
 from newsfetch.strategies.plugin import CallableStrategy, ExtractionStrategy
 
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 
 __all__ = [
     "Article",
