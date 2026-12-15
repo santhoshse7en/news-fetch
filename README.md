@@ -42,26 +42,7 @@ crawls.
 
 ---
 
-## Coming from newspaper3k?
-
-newspaper3k hasn't had a release since 2018. news-fetch covers the same job with its own extraction
-engine, and switching is a few lines:
-
-```python
-# newspaper3k
-from newspaper import Article
-a = Article(url)
-a.download()
-a.parse()
-a.title, a.text, a.authors, a.publish_date, a.top_image
-
-# news-fetch
-from newsfetch import fetch
-a = fetch(url)
-a.title, a.text, a.authors, a.published_at, a.image
-```
-
-On top of that you get:
+## Features
 
 - **Markdown output** that keeps headings, lists, links, images, tables and code
 - **Confidence scores and provenance** for every field, plus a `strict=True` mode that rejects weak extractions
@@ -70,6 +51,7 @@ On top of that you get:
 - **RSS and sitemap discovery** to find articles on a site
 - **Async** (`news-fetch[async]`) and an optional **Playwright fallback** (`news-fetch[browser]`)
 - **Disk cache, RFC 9309 robots.txt**, response size limits and hardened XML parsing
+- **AI agents**: an MCP server (`news-fetch mcp`) and an agent skill (`news-fetch skill`)
 - **Small dependencies**: `lxml`, `requests`, `python-dateutil`, `cssselect`
 
 ---
