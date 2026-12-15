@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-15
+
+### Added
+- Listed in the official MCP Registry as `io.github.santhoshse7en/news-fetch` (`server.json`, plus the
+  ownership marker the registry reads from the PyPI description). No code changes.
+
 ## [1.2.0] - 2026-12-14
 
 ### Added

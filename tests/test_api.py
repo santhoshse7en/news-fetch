@@ -4,7 +4,7 @@ from newsfetch import Article, NewsFetcher, __version__, fetch
 
 
 def test_version():
-    assert __version__ == "1.2.0"
+    assert __version__ == "1.2.1"
 
 
 def test_public_exports():
